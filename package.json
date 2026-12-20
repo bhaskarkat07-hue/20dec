@@ -1,0 +1,37 @@
+{
+  "name": "new-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx schema.ts && tsx test.ts && tsx roles-test.ts",
+    "dev": "next dev",
+    "demo": "set LOCAL_DEMO=1&& next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.94.0",
+    "next": "^15.5.31",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
