@@ -115,32 +115,21 @@ export default function Page() {
   }, []);
   if (!session)
     return (
-      <main className="login">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const values = Object.fromEntries(new FormData(e.currentTarget));
-            run(async () => {
-              await api("login", values);
-              await refresh();
-            });
-          }}
-        >
+      <div className="grid min-h-screen place-items-center" role="status">
+        <section>
           <h1>Work2Hire</h1>
-          <p>Business Command Centre</p>
-          <input required type="email" name="email" placeholder="Work email" />
-          <input
-            required
-            type="password"
-            name="password"
-            placeholder="Password"
-          />
-          <button disabled={busy} className="primary">
-            {busy ? "Connecting…" : "Sign in"}
-          </button>
-          {error && <p>{error}</p>}
-        </form>
-      </main>
+          {error ? (
+            <>
+              <p>{error}</p>
+              <button className="primary" onClick={() => run(refresh)}>
+                Retry
+              </button>
+            </>
+          ) : (
+            <p>Loading dashboard…</p>
+          )}
+        </section>
+      </div>
     );
   const { people, profile, local } = session,
     rows: Row[] = session.rows;
@@ -379,7 +368,12 @@ export default function Page() {
             <div>
               <h1>{modules[page]}</h1>
               <p>
-                {start} – {end} · {local ? "Sample organisation" : "Work2Hire"}{" "}
+                {start} – {end} ·{" "}
+                {session.guest
+                  ? "Sample data · Saved in this browser"
+                  : local
+                    ? "Sample organisation"
+                    : "Work2Hire"}{" "}
                 · INR
               </p>
             </div>
@@ -938,4 +932,3 @@ export default function Page() {
     </div>
   );
 }
-

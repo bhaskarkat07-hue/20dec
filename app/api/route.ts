@@ -32,6 +32,8 @@ export async function POST(req: Request) {
     }
     const url = process.env.SUPABASE_URL,
       key = process.env.SUPABASE_ANON_KEY;
+    if (!local && action === "list" && (!token || !url || !key))
+      return reply({ guest: true });
     if (!local && (!url || !key))
       return reply("Configure Supabase or run npm run demo", 503);
     const db = local
@@ -228,4 +230,3 @@ export async function POST(req: Request) {
     );
   }
 }
-

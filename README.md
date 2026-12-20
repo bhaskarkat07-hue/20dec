@@ -40,3 +40,7 @@ Counts reflect records dated within a period and their current statuses. They do
 The Next.js App Router UI lives in app. The server endpoint is app/api/route.ts. Shared entity definitions and calculations are in lib/model.ts, lib/intelligence.ts and lib/validate.ts. schema.ts generates the initial Supabase migration. Domain tables have shared typed columns, tenant-scoped foreign keys and JSONB extension fields. Some relationships are represented by text or JSON and require further normalization. The UI uses Tailwind and custom React controls with Lucide and Recharts. It does not yet use shadcn/ui.
 
 See [deployment instructions and remaining scope](DEPLOYMENT.md) before using real records.
+
+## Direct dashboard access
+
+Visitors without a session open the sample dashboard directly. Changes stay in that browser's local storage and can be cleared from Settings. Avoid entering sensitive information. The local demo command still uses embedded PostgreSQL. Private Supabase data requires a valid session. The app no longer displays a sign-in form.

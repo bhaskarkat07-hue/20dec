@@ -1,7 +1,10 @@
 import { Row, links, fields, states, iso } from "../lib/model";
 import { label, money } from "./overview";
 import { X } from "lucide-react";
+import { guestRequest } from "../lib/guest";
+let guest = false;
 export async function api(action: string, p: any = {}) {
+  if (guest) return guestRequest(action, p);
   const response = await fetch("/api", {
     method: "POST",
     headers: { "x-work": "1" },
@@ -9,6 +12,10 @@ export async function api(action: string, p: any = {}) {
   });
   const data = await response.json();
   if (!response.ok) throw Error(data);
+  if (action === "list" && data.guest) {
+    guest = true;
+    return guestRequest(action, p);
+  }
   return data;
 }
 const choices: Record<string, string> = {
